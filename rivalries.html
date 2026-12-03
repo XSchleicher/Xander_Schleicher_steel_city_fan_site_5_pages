@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="An independent fan-made Pittsburgh Steelers information site." name="description"/>
+  <title>
+   Rivalries | Steel City Football
+  </title>
+  <style>
+   /* Steel City Football — shared page foundation */
+:root {
+  --black: #111111;
+  --black-soft: #202020;
+  --black-deep: #050505;
+  --gold: #ffb612;
+  --white: #ffffff;
+  --gray: #d6d6d6;
+  --gray-light: #e4e4e4;
+  --line: var(--gold);
+  --content-width: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100px;
+  padding: 16px max(6%, calc((100% - var(--content-width)) / 2));
+  background: var(--gold);
+  color: var(--black);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--black);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 3px solid var(--black);
+  background: var(--gold);
+  color: var(--black);
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 25px;
+  letter-spacing: -3px;
+  transform: skew(-7deg);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+.brand-copy {
+  display: block;
+  text-align: left;
+}
+
+.brand-copy strong {
+  display: block;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.brand-copy small {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(14px, 2.6vw, 34px);
+  padding: 12px max(6%, calc((100% - var(--content-width)) / 2));
+  padding-right: 80px;
+  background: var(--black-deep);
+}
+
+nav a {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--gold);
+}
+
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+.menu-toggle {
+  position: absolute;
+  z-index: 12;
+  top: 50%;
+  right: max(6%, calc((100% - var(--content-width)) / 2));
+  display: block;
+  padding: 5px 12px;
+  transform: translateY(-50%);
+  border: 2px solid var(--black);
+  background: var(--gold);
+  color: var(--black);
+  font: 700 22px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: var(--white);
+}
+
+.menu-panel {
+  position: absolute;
+  z-index: 11;
+  top: 150px;
+  right: max(6%, calc((100% - var(--content-width)) / 2));
+  min-width: 205px;
+  padding: 9px 18px;
+  border-top: 4px solid var(--gold);
+  background: var(--black-deep);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.menu-panel[hidden] {
+  display: none;
+}
+
+.menu-panel a {
+  display: block;
+  padding: 12px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.menu-panel a:last-child {
+  border-bottom: 0;
+}
+
+.menu-panel a:hover,
+.menu-panel a[aria-current="page"] {
+  color: var(--gold);
+}
+
+main {
+  width: min(var(--content-width), 88%);
+  min-height: 68vh;
+  margin: 0 auto;
+  padding: 34px 0 70px;
+  background: var(--black);
+}
+
+.eyebrow,
+.kicker {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--white);
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.3px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(42px, 7vw, 78px);
+}
+
+h2 {
+  margin: 0 0 15px;
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+
+p {
+  max-width: 72ch;
+}
+
+.section {
+  margin: 42px 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--gray-light);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.card {
+  min-height: 0;
+  padding: 12px 20px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  border-left: 4px solid var(--gold);
+  background: transparent;
+}
+
+.card p {
+  margin: 0;
+  color: var(--gray-light);
+  font-size: 14px;
+}
+
+.card .number,
+.number {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 38px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.panel {
+  padding: clamp(22px, 4vw, 38px);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.panel h2,
+.panel h3 {
+  color: var(--black);
+}
+
+.panel p,
+.panel .kicker {
+  color: #222222;
+}
+
+.panel p {
+  margin-bottom: 0;
+}
+
+.callout {
+  margin: 28px 0;
+  padding: 8px 0 8px 20px;
+  border-left: 5px solid var(--gold);
+  font-size: 18px;
+}
+
+.wide-photo {
+  margin: 30px 0 38px;
+}
+
+.wide-photo img {
+  display: block;
+  width: 100%;
+  max-height: 390px;
+  object-fit: cover;
+}
+
+.split .panel {
+  min-height: 220px;
+}
+
+.page-intro {
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+
+.page-intro p {
+  font-size: 17px;
+}
+
+.page-directory {
+  position: static;
+  z-index: auto;
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 54px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--gold);
+  background: transparent;
+}
+
+.page-directory a {
+  display: inline-block;
+  padding: 0;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.page-directory a:hover {
+  color: var(--white);
+}
+
+.page-directory .disabled {
+  visibility: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+th,
+td {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  background: var(--black-deep);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+form {
+  display: grid;
+  max-width: 650px;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--black);
+  font: 15px Arial, sans-serif;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+form button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.form-note {
+  color: #eeeeee;
+  font-size: 12px;
+}
+
+footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  padding: 35px max(6%, calc((100% - var(--content-width)) / 2));
+  border-top: 5px solid var(--gold);
+  background: var(--black-deep);
+  color: var(--white);
+}
+
+footer h3 {
+  color: var(--gold);
+}
+
+footer p {
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 10px 18px;
+}
+
+footer .footer-links a {
+  font-size: 13px;
+}
+
+.disclaimer {
+  max-width: 760px;
+  color: #c9c9c9;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  header {
+    min-height: 88px;
+    padding-left: 5%;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+  }
+
+  .brand-copy strong {
+    font-size: 34px;
+  }
+
+  .brand-copy small {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  nav {
+    display: flex;
+    min-height: unset;
+    flex-wrap: wrap;
+    gap: 6px 17px;
+    padding: 13px 68px 13px 5%;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .menu-toggle {
+    top: 44px;
+    right: 4%;
+    transform: translateY(-50%);
+  }
+
+  .menu-panel {
+    top: 142px;
+    right: 4%;
+  }
+
+  main {
+    width: 92%;
+    padding-top: 24px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .section-head p {
+    margin-top: 8px;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+    padding: 30px 5%;
+  }
+
+  .page-directory {
+    margin-top: 40px;
+  }
+}
+
+
+/* Rivalries page styling */
+.rival-card {
+  padding: 20px;
+  text-align: center;
+}
+
+.rival-logo {
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .rival-logo {
+    height: 96px;
+  }
+}
+  
+/* Design refinement: mix gold outlines with selected left-accent cards */
+.card {
+  border: 1px solid var(--gold);
+  border-left: 1px solid var(--gold);
+}
+.card:nth-child(3n + 1) {
+  border-left: 4px solid var(--gold);
+}
+.callout {
+  border-left-color: var(--gold);
+}
+
+  
+/* Remove the left accent from the introductory callout */
+.callout { border-left: 0 !important; padding-left: 0 !important; }
+
+</style>
+  <script defer="" src="js/site.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <a aria-label="Steel City Football home" class="brand" href="index.html">
+    <span class="brand-copy">
+     <strong>
+      STEEL CITY
+     </strong>
+     <small>
+      Football · Pittsburgh
+     </small>
+    </span>
+   </a>
+   </header>
+  <nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="history.html">History</a>
+<a href="legends.html">Legends</a>
+<a aria-current="page" href="rivalries.html">Rivalries</a>
+<a href="faq.html">FAQ</a>
+</nav>
+  <main>
+   <section class="page-intro">
+    <p class="eyebrow">
+     Division football
+    </p>
+    <h1>
+     NO EASY SUNDAYS.
+    </h1>
+    <p>
+     Rivalries are built over seasons: close games, big moments and familiar opponents. Pittsburgh's divisional matchups are among the most talked-about parts of its schedule.
+    </p>
+   </section>
+   <div class="grid">
+    <article class="card rival-card">
+     <img alt="Baltimore Ravens logo" class="rival-logo" loading="lazy" src="images/ravens.png"/>
+     <h3>
+      Baltimore Ravens
+     </h3>
+     <p>
+      A physical AFC North matchup that has often carried major implications in the division race.
+     </p>
+    </article>
+    <article class="card rival-card">
+     <img alt="Cleveland Browns logo" class="rival-logo" loading="lazy" src="images/browns.png"/>
+     <h3>
+      Cleveland Browns
+     </h3>
+     <p>
+      A rivalry rooted in geography and decades of AFC North competition.
+     </p>
+    </article>
+    <article class="card rival-card">
+     <img alt="Cincinnati Bengals logo" class="rival-logo" loading="lazy" src="images/bengals.png"/>
+     <h3>
+      Cincinnati Bengals
+     </h3>
+     <p>
+      A divisional opponent whose games add another chapter to the AFC North story each season.
+     </p>
+    </article>
+   </div>
+   <section class="section">
+    <h2>
+     Why division games feel different
+    </h2>
+    <p>
+     Division opponents meet regularly, know each other's tendencies and compete for the same path to the postseason. Familiarity can make every possession feel important.
+    </p>
+    <div class="callout">
+     Rivalries change with players and seasons. The history stays, but every new matchup writes its own chapter.
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div>
+    <h3>
+     Steel City Football
+    </h3>
+    <p>
+     A fan-made guide to Pittsburgh football history, traditions and game day.
+    </p>
+    <p class="disclaimer">
+     This is an independent, unofficial fan project. It is not affiliated with, endorsed by, or sponsored by the Pittsburgh Steelers, the NFL or any related organization. Team names are used for identification and commentary.
+    </p>
+    <p>
+     © 2026 Steel City Football
+    </p>
+   </div>
+   <div class="footer-links">
+<a href="index.html">Home</a>
+<a href="history.html">History</a>
+<a href="legends.html">Legends</a>
+<a href="rivalries.html">Rivalries</a>
+<a href="faq.html">FAQ</a>
+</div>
+  </footer>
+ </body>
+</html>
