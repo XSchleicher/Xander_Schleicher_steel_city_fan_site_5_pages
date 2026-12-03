@@ -1,0 +1,10 @@
+/* Optional shared reset. Each HTML page includes its complete styling inline. */
+@charset "UTF-8";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
